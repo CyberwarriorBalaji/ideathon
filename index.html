@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#1a7a3c;--green-light:#2ea653;--green-dark:#0d5029;
+  --gold:#d4911e;--gold-light:#f0a830;
+  --earth:#6b4423;--cream:#f8f3e8;--cream2:#f0e8d0;
+  --white:#ffffff;--dark:#1a1a1a;--gray:#666;--lightgray:#e8e0d0;
+  --bg:#f5f0e8;--card:#ffffff;
+  --shadow:0 2px 16px rgba(26,122,60,0.12);
+  --r:12px;--r2:8px;
+}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--dark);min-height:100vh;overflow-x:hidden}
+.tamil{font-family:'Noto Sans Tamil',sans-serif}
+
+/* NAV */
+nav{background:linear-gradient(135deg,var(--green-dark) 0%,var(--green) 60%,var(--green-light) 100%);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,80,41,0.3)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:40px;height:40px;background:var(--gold-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo-text{color:white;font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;line-height:1.1}
+.logo-sub{font-size:11px;font-weight:400;opacity:0.8;display:block}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang-btn{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:white;padding:6px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;transition:all 0.2s}
+.lang-btn.active{background:var(--gold-light);color:var(--dark);border-color:var(--gold)}
+.nav-tabs{display:flex;gap:4px}
+.nav-tab{background:transparent;border:none;color:rgba(255,255,255,0.75);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:all 0.2s;font-family:'IBM Plex Sans',sans-serif}
+.nav-tab:hover,.nav-tab.active{background:rgba(255,255,255,0.2);color:white}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--green-dark) 0%,var(--green) 50%,#2d8a4e 100%);padding:48px 24px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:white;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:500;margin-bottom:20px;letter-spacing:0.5px}
+.hero h1{color:white;font-family:'Rajdhani',sans-serif;font-size:42px;font-weight:700;line-height:1.15;margin-bottom:8px}
+.hero-sub{color:rgba(255,255,255,0.85);font-size:15px;margin-bottom:24px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6}
+.hero-tamil{color:rgba(255,255,255,0.7);font-size:14px;margin-bottom:28px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold-light);color:var(--dark);border:none;padding:12px 24px;border-radius:var(--r2);font-weight:600;cursor:pointer;font-size:14px;transition:all 0.2s;font-family:'IBM Plex Sans',sans-serif}
+.btn-primary:hover{background:var(--gold);transform:translateY(-1px)}
+.btn-outline{background:rgba(255,255,255,0.15);color:white;border:1.5px solid rgba(255,255,255,0.5);padding:12px 24px;border-radius:var(--r2);font-weight:500;cursor:pointer;font-size:14px;transition:all 0.2s;font-family:'IBM Plex Sans',sans-serif}
+.btn-outline:hover{background:rgba(255,255,255,0.25)}
+
+/* VOICE */
+.voice-bar{background:white;border-radius:var(--r);box-shadow:var(--shadow);padding:16px 20px;margin:0 24px;transform:translateY(-32px);display:flex;align-items:center;gap:16px;max-width:800px;margin-left:auto;margin-right:auto}
+.voice-indicator{width:44px;height:44px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;flex-shrink:0;position:relative}
+.voice-indicator:hover{background:var(--green-light);transform:scale(1.05)}
+.voice-indicator.listening{background:#e53935;animation:pulse-red 1.2s infinite}
+.voice-icon{color:white;font-size:20px}
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,0.4)}50%{box-shadow:0 0 0 12px rgba(229,57,53,0)}}
+.voice-input{flex:1;border:1.5px solid var(--lightgray);border-radius:8px;padding:10px 14px;font-size:14px;outline:none;font-family:'IBM Plex Sans',sans-serif;background:var(--cream)}
+.voice-input:focus{border-color:var(--green);background:white}
+.voice-search-btn{background:var(--green);color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;font-family:'IBM Plex Sans',sans-serif;white-space:nowrap}
+.voice-label{font-size:12px;color:var(--gray);flex-shrink:0}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+
+/* SECTION */
+.section{margin-bottom:40px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.section-icon{width:36px;height:36px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.section-title{font-family:'Rajdhani',sans-serif;font-size:22px;font-weight:700;color:var(--green-dark)}
+.section-title-tamil{font-size:14px;color:var(--gray);font-family:'Noto Sans Tamil',sans-serif;margin-top:2px}
+
+/* SDG BADGES */
+.sdg-strip{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.sdg-badge{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--r2);font-size:13px;font-weight:600;flex:1;min-width:200px}
+.sdg-badge.primary{background:#1a6b3c;color:white}
+.sdg-badge.secondary{background:#2d7a2a;color:white}
+.sdg-badge.tertiary{background:#4a7c20;color:white}
+.sdg-num{background:rgba(255,255,255,0.3);border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700}
+
+/* CROP GRID */
+.crop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.crop-card{background:var(--card);border-radius:var(--r);border:1.5px solid var(--lightgray);padding:16px;text-align:center;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden}
+.crop-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,122,60,0.15)}
+.crop-card.selected{border-color:var(--green);background:linear-gradient(135deg,#f0faf4,#e8f5ec)}
+.crop-emoji{font-size:40px;display:block;margin-bottom:8px}
+.crop-name{font-weight:600;font-size:14px;color:var(--dark)}
+.crop-name-tamil{font-size:11px;color:var(--gray);font-family:'Noto Sans Tamil',sans-serif;margin-top:2px}
+.crop-price{font-size:12px;color:var(--green);font-weight:600;margin-top:4px}
+.crop-badge{position:absolute;top:8px;right:8px;background:var(--gold-light);color:var(--dark);font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px}
+
+/* METRICS */
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.metric-card{background:var(--card);border-radius:var(--r);border:1.5px solid var(--lightgray);padding:18px;position:relative;overflow:hidden}
+.metric-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent,var(--green))}
+.metric-label{font-size:12px;color:var(--gray);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.metric-label-tamil{font-size:11px;color:var(--gray);font-family:'Noto Sans Tamil',sans-serif}
+.metric-value{font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--dark)}
+.metric-unit{font-size:13px;color:var(--gray);margin-left:4px}
+.metric-trend{font-size:12px;margin-top:4px;font-weight:500}
+.trend-up{color:#1a7a3c}.trend-down{color:#c62828}
+
+/* AI PANEL */
+.ai-panel{background:linear-gradient(135deg,#f0faf4,#e8f5ec);border:1.5px solid #a8d5b5;border-radius:var(--r);padding:20px}
+.ai-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.ai-dot{width:10px;height:10px;border-radius:50%;background:var(--green-light);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.ai-title{font-weight:700;font-size:15px;color:var(--green-dark)}
+.ai-recommendations{display:flex;flex-direction:column;gap:10px}
+.ai-rec{background:white;border-radius:var(--r2);padding:14px;border-left:4px solid var(--green);display:flex;align-items:flex-start;gap:12px}
+.ai-rec-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.ai-rec-text{font-size:13px;line-height:1.5;color:var(--dark)}
+.ai-rec-text strong{color:var(--green-dark);display:block;margin-bottom:3px;font-size:14px}
+.ai-rec-tamil{font-size:11px;color:var(--gray);font-family:'Noto Sans Tamil',sans-serif;margin-top:4px}
+
+/* WEATHER */
+.weather-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.weather-day{background:white;border-radius:var(--r2);padding:14px;text-align:center;border:1.5px solid var(--lightgray)}
+.weather-day.today{border-color:var(--green);background:linear-gradient(135deg,#f0faf4,white)}
+.w-label{font-size:11px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:0.4px}
+.w-emoji{font-size:28px;margin:8px 0}
+.w-temp{font-weight:700;font-size:15px;color:var(--dark)}
+.w-rain{font-size:11px;color:#1565c0;margin-top:3px}
+
+/* MARKETPLACE */
+.market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.market-card{background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);overflow:hidden;transition:all 0.2s}
+.market-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.1);border-color:var(--green)}
+.market-img{width:100%;height:140px;object-fit:cover;background:linear-gradient(135deg,#e8f5ec,#c8e6c9);display:flex;align-items:center;justify-content:center;font-size:60px}
+.market-body{padding:14px}
+.market-farmer{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.farmer-avatar{width:32px;height:32px;border-radius:50%;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.farmer-name{font-size:13px;font-weight:600;color:var(--dark)}
+.farmer-loc{font-size:11px;color:var(--gray);font-family:'Noto Sans Tamil',sans-serif}
+.market-title{font-weight:700;font-size:15px;color:var(--dark);margin-bottom:6px}
+.market-desc{font-size:12px;color:var(--gray);line-height:1.5;margin-bottom:12px}
+.market-footer{display:flex;align-items:center;justify-content:space-between}
+.market-price{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:var(--green-dark)}
+.market-unit{font-size:11px;color:var(--gray);margin-left:2px}
+.buy-btn{background:var(--green);color:white;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'IBM Plex Sans',sans-serif}
+.buy-btn:hover{background:var(--green-dark)}
+.verified{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--green);font-weight:600;margin-bottom:4px}
+
+/* UPLOAD */
+.upload-zone{border:2.5px dashed #a8d5b5;border-radius:var(--r);padding:40px;text-align:center;background:#f8fdf9;cursor:pointer;transition:all 0.2s;margin-bottom:20px}
+.upload-zone:hover{border-color:var(--green);background:#f0faf4}
+.upload-zone.dragging{border-color:var(--green-dark);background:#e8f5ec}
+.upload-icon{font-size:48px;margin-bottom:12px;display:block}
+.upload-title{font-weight:700;font-size:16px;color:var(--green-dark);margin-bottom:6px}
+.upload-sub{font-size:13px;color:var(--gray);line-height:1.5}
+.upload-sub .tamil{display:block;margin-top:4px;font-size:12px}
+.upload-preview{background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);padding:16px;display:none}
+.preview-grid{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+.preview-img{width:120px;height:90px;border-radius:8px;object-fit:cover;background:linear-gradient(135deg,#e8f5ec,#c8e6c9);display:flex;align-items:center;justify-content:center;font-size:40px}
+.preview-info h4{font-weight:700;margin-bottom:8px;color:var(--green-dark)}
+.analysis-pill{display:inline-block;background:#e8f5ec;color:var(--green-dark);font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;margin:2px}
+.contact-farmer-btn{background:var(--green);color:white;border:none;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;margin-top:12px;font-family:'IBM Plex Sans',sans-serif}
+
+/* IOT */
+.iot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.iot-sensor{background:white;border-radius:var(--r2);padding:16px;border:1.5px solid var(--lightgray);position:relative}
+.iot-bar{height:4px;border-radius:2px;margin-top:12px;background:#e8e0d0;overflow:hidden}
+.iot-fill{height:100%;border-radius:2px;background:var(--green);transition:width 1s ease}
+.iot-status{position:absolute;top:12px;right:12px;width:8px;height:8px;border-radius:50%;background:#4caf50}
+.iot-label{font-size:11px;color:var(--gray);font-weight:500;text-transform:uppercase;letter-spacing:0.4px}
+.iot-val{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:700;color:var(--dark);margin:4px 0}
+.iot-unit{font-size:11px;color:var(--gray)}
+.iot-emoji{font-size:20px;margin-bottom:4px;display:block}
+
+/* TABS */
+.page{display:none}.page.active{display:block}
+
+/* STATUS BAR */
+.status-bar{background:var(--green-dark);color:rgba(255,255,255,0.9);padding:8px 24px;font-size:12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.status-item{display:flex;align-items:center;gap:6px}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#4caf50}
+
+/* VOICE STATUS */
+.voice-status{background:#fff3e0;border:1.5px solid #ffcc02;border-radius:8px;padding:10px 14px;font-size:13px;margin-top:8px;display:none}
+.voice-status.show{display:flex;align-items:center;gap:8px}
+
+/* CHATBOT */
+.chat-panel{background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);height:340px;display:flex;flex-direction:column;overflow:hidden}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.chat-msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+.chat-msg.bot{background:#f0faf4;border-bottom-left-radius:4px;align-self:flex-start;border-left:3px solid var(--green)}
+.chat-msg.user{background:var(--green);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-input-row{display:flex;gap:8px;padding:12px;border-top:1.5px solid var(--lightgray);background:#fafafa}
+.chat-input{flex:1;border:1.5px solid var(--lightgray);border-radius:8px;padding:8px 12px;font-size:13px;outline:none;font-family:'IBM Plex Sans',sans-serif}
+.chat-input:focus{border-color:var(--green)}
+.chat-send{background:var(--green);color:white;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;font-family:'IBM Plex Sans',sans-serif}
+
+/* PROFIT CHART */
+.profit-bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px}
+.p-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.p-bar{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(to top,var(--green-dark),var(--green-light));min-height:4px;transition:height 1s ease}
+.p-bar-label{font-size:10px;color:var(--gray);text-align:center}
+.p-bar-val{font-size:10px;font-weight:700;color:var(--green-dark)}
+
+/* TAGS */
+.tag{display:inline-block;background:var(--cream2);color:var(--earth);font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;margin:2px}
+.tag.green{background:#e8f5ec;color:var(--green-dark)}
+.tag.gold{background:#fff8e1;color:#7a5800}
+
+/* OFFLINE BADGE */
+.offline-badge{background:#ff9800;color:white;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;letter-spacing:0.3px}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero h1{font-size:28px}
+  .crop-grid{grid-template-columns:repeat(3,1fr)}
+  nav .nav-tabs{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <div class="status-item"><div class="status-dot"></div><span>IoT Connected — 6 Sensors Live</span></div>
+  <div class="status-item"><div class="status-dot" style="background:#ffcc02"></div><span>Satellite: Updated 2h ago</span></div>
+  <div class="status-item"><span class="offline-badge">OFFLINE READY</span></div>
+  <div style="margin-left:auto;font-family:'Noto Sans Tamil',sans-serif">🌱 இன்று நல்ல விவசாய நாள்</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🌾</div>
+    <div class="logo-text">AgriIntelligence
+      <span class="logo-sub tamil">விவசாய நுண்ணறிவு</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('dashboard')">Dashboard</button>
+    <button class="nav-tab" onclick="showPage('crops')">Crops</button>
+    <button class="nav-tab" onclick="showPage('market')">Market</button>
+    <button class="nav-tab" onclick="showPage('ai')">AI Advisor</button>
+    <button class="nav-tab" onclick="showPage('iot')">IoT Sensors</button>
+  </div>
+  <div class="nav-right">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('ta')">தமிழ்</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero-section">
+  <div class="hero-inner">
+    <div class="hero-badge">🌍 SDG Aligned • AI Powered • Offline First</div>
+    <h1 id="hero-title">Agri-Intelligence Platform</h1>
+    <p class="hero-sub" id="hero-sub">Bridging advanced agricultural science and everyday farming decisions — for every smallholder farmer</p>
+    <p class="hero-tamil tamil" id="hero-tamil">சிறு விவசாயிகளுக்கான AI முடிவு உதவி அமைப்பு</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('ai');startVoice()">🎙️ Voice Assistant</button>
+      <button class="btn-outline" onclick="showPage('market')">🛒 Buy Direct from Farm</button>
+      <button class="btn-outline" onclick="showPage('crops')">🌾 View Crops</button>
+    </div>
+  </div>
+</div>
+
+<!-- VOICE BAR -->
+<div class="voice-bar">
+  <div class="voice-indicator" id="voice-btn" onclick="toggleVoice()" title="Click to speak">
+    <span class="voice-icon" id="voice-icon">🎙️</span>
+  </div>
+  <input class="voice-input" id="voice-input" placeholder="Ask in English or Tamil... / தமிழிலும் கேளுங்கள்..." />
+  <span class="voice-label">Voice / குரல்</span>
+  <button class="voice-search-btn" onclick="askAI()">Ask AI →</button>
+</div>
+
+<!-- PAGES -->
+<div class="main">
+
+<!-- SDG BADGES -->
+<div class="sdg-strip">
+  <div class="sdg-badge primary">🌍 <span class="sdg-num">SDG 2</span> Zero Hunger — பசி இல்லாமை</div>
+  <div class="sdg-badge secondary">🌿 <span class="sdg-num">SDG 13</span> Climate Action — காலநிலை நடவடிக்கை</div>
+  <div class="sdg-badge tertiary">🌱 <span class="sdg-num">SDG 15</span> Life on Land — நிலத்தில் வாழ்க்கை</div>
+</div>
+
+<!-- ===== DASHBOARD PAGE ===== -->
+<div class="page active" id="page-dashboard">
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📊</div>
+      <div>
+        <div class="section-title" id="metrics-title">Farm Overview</div>
+        <div class="section-title-tamil">பண்ணை மேலோட்டம்</div>
+      </div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card" style="--accent:#1a7a3c">
+        <div class="metric-label">Yield Forecast</div>
+        <div class="metric-label-tamil">மகசூல் முன்னறிவிப்பு</div>
+        <div class="metric-value">4.2<span class="metric-unit">t/ha</span></div>
+        <div class="metric-trend trend-up">↑ 18% vs last season</div>
+      </div>
+      <div class="metric-card" style="--accent:#d4911e">
+        <div class="metric-label">Profit Margin</div>
+        <div class="metric-label-tamil">லாப வரம்பு</div>
+        <div class="metric-value">₹28k<span class="metric-unit">/acre</span></div>
+        <div class="metric-trend trend-up">↑ ₹6,200 increase</div>
+      </div>
+      <div class="metric-card" style="--accent:#1565c0">
+        <div class="metric-label">Soil Health Score</div>
+        <div class="metric-label-tamil">மண் ஆரோக்கிய மதிப்பு</div>
+        <div class="metric-value">82<span class="metric-unit">/100</span></div>
+        <div class="metric-trend trend-up">↑ Good condition</div>
+      </div>
+      <div class="metric-card" style="--accent:#2d7a2a">
+        <div class="metric-label">Sustainability Score</div>
+        <div class="metric-label-tamil">நிலைத்தன்மை மதிப்பு</div>
+        <div class="metric-value">76<span class="metric-unit">%</span></div>
+        <div class="metric-trend trend-up">↑ Climate resilient</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEATHER -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">☁️</div>
+      <div>
+        <div class="section-title">Hyper-Local Weather</div>
+        <div class="section-title-tamil">உள்ளூர் வானிலை முன்னறிவிப்பு</div>
+      </div>
+    </div>
+    <div class="weather-strip">
+      <div class="weather-day today"><div class="w-label">Today</div><div class="w-emoji">☀️</div><div class="w-temp">34°C</div><div class="w-rain">💧 12% rain</div></div>
+      <div class="weather-day"><div class="w-label">Tomorrow</div><div class="w-emoji">⛅</div><div class="w-temp">31°C</div><div class="w-rain">💧 35% rain</div></div>
+      <div class="weather-day"><div class="w-label">Wed</div><div class="w-emoji">🌧️</div><div class="w-temp">28°C</div><div class="w-rain">💧 80% rain</div></div>
+      <div class="weather-day"><div class="w-label">Thu</div><div class="w-emoji">⛅</div><div class="w-temp">30°C</div><div class="w-rain">💧 45% rain</div></div>
+      <div class="weather-day"><div class="w-label">Fri</div><div class="w-emoji">☀️</div><div class="w-temp">33°C</div><div class="w-rain">💧 5% rain</div></div>
+      <div class="weather-day"><div class="w-label">Sat</div><div class="w-emoji">☀️</div><div class="w-temp">35°C</div><div class="w-rain">💧 8% rain</div></div>
+      <div class="weather-day"><div class="w-label">Sun</div><div class="w-emoji">🌦️</div><div class="w-temp">29°C</div><div class="w-rain">💧 60% rain</div></div>
+    </div>
+  </div>
+
+  <!-- AI RECOMMENDATIONS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🤖</div>
+      <div>
+        <div class="section-title">AI Recommendations</div>
+        <div class="section-title-tamil">AI பரிந்துரைகள்</div>
+      </div>
+    </div>
+    <div class="ai-panel">
+      <div class="ai-header">
+        <div class="ai-dot"></div>
+        <div class="ai-title">Agri-AI is analyzing your farm data...</div>
+      </div>
+      <div class="ai-recommendations">
+        <div class="ai-rec">
+          <div class="ai-rec-icon">💧</div>
+          <div class="ai-rec-text">
+            <strong>Irrigation Alert — ஜலசேர்ப்பு எச்சரிக்கை</strong>
+            Soil moisture at 38% — irrigate North field tomorrow morning between 6-8 AM for optimal absorption. Rain expected Wednesday.
+            <div class="ai-rec-tamil tamil">மண் ஈரப்பதம் 38% — நாளை காலை 6-8 மணிக்கு வடக்கு வயலில் நீர்ப்பாசனம் செய்யுங்கள்.</div>
+          </div>
+        </div>
+        <div class="ai-rec">
+          <div class="ai-rec-icon">🌿</div>
+          <div class="ai-rec-text">
+            <strong>Pest Warning — பூச்சி எச்சரிக்கை</strong>
+            Satellite imagery detects early signs of leaf blight in east sector. Apply Neem-based organic spray within 48 hours.
+            <div class="ai-rec-tamil tamil">கிழக்கு பகுதியில் இலை கறை நோய் கண்டறியப்பட்டது. 48 மணி நேரத்தில் வேப்ப எண்ணெய் தெளிக்கவும்.</div>
+          </div>
+        </div>
+        <div class="ai-rec">
+          <div class="ai-rec-icon">📈</div>
+          <div class="ai-rec-text">
+            <strong>Market Opportunity — சந்தை வாய்ப்பு</strong>
+            Rice prices up 12% in Chennai Koyambedu market this week. Consider selling 40% of stock now for maximum profit.
+            <div class="ai-rec-tamil tamil">சென்னை கோயம்பேடு சந்தையில் அரிசி விலை 12% உயர்ந்துள்ளது. இப்போது 40% விற்கவும்.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFIT CHART -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">💰</div>
+      <div>
+        <div class="section-title">Monthly Profit Trend</div>
+        <div class="section-title-tamil">மாதாந்திர லாப போக்கு</div>
+      </div>
+    </div>
+    <div style="background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);padding:20px">
+      <div class="profit-bars" id="profit-chart"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== CROPS PAGE ===== -->
+<div class="page" id="page-crops">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🌾</div>
+      <div>
+        <div class="section-title">Crop Selection & Analysis</div>
+        <div class="section-title-tamil">பயிர் தேர்வு மற்றும் பகுப்பாய்வு</div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--gray);margin-bottom:16px">Select a crop to see AI-powered yield forecasts, profit margins, and sustainability scores. / <span class="tamil">பயிரைத் தேர்ந்தெடுங்கள்</span></p>
+    <div class="crop-grid" id="crop-grid"></div>
+  </div>
+  <div id="crop-detail" style="display:none;margin-top:20px">
+    <div class="section-header">
+      <div class="section-icon" id="detail-icon">🌾</div>
+      <div>
+        <div class="section-title" id="detail-name">Crop Details</div>
+        <div class="section-title-tamil" id="detail-tamil">விவரங்கள்</div>
+      </div>
+    </div>
+    <div class="metrics-grid" id="detail-metrics"></div>
+    <div class="ai-panel" id="detail-ai"></div>
+  </div>
+</div>
+
+<!-- ===== MARKET PAGE ===== -->
+<div class="page" id="page-market">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🛒</div>
+      <div>
+        <div class="section-title">Farm-to-Consumer Marketplace</div>
+        <div class="section-title-tamil">விவசாயியிலிருந்து நுகர்வோருக்கு நேரடி சந்தை</div>
+      </div>
+    </div>
+
+    <!-- UPLOAD SECTION -->
+    <div style="background:linear-gradient(135deg,#e8f5ec,#f0faf4);border-radius:var(--r);padding:20px;margin-bottom:24px;border:1.5px solid #a8d5b5">
+      <div class="section-header" style="margin-bottom:12px">
+        <div class="section-icon" style="background:var(--gold)">📷</div>
+        <div>
+          <div class="section-title" style="color:var(--earth)">Sell Your Produce — List with Photo</div>
+          <div class="section-title-tamil">உங்கள் பயிரை புகைப்படத்துடன் விற்கவும்</div>
+        </div>
+      </div>
+      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="dragOver(event)" ondrop="dropFile(event)">
+        <span class="upload-icon">📸</span>
+        <div class="upload-title">Upload your crop photo to list it for sale</div>
+        <div class="upload-sub">
+          Drag & drop or click to upload. AI will analyze quality, suggest price, and connect you with buyers instantly.
+          <span class="tamil">இழுத்து விடுங்கள் அல்லது கிளிக் செய்யுங்கள். AI தரத்தை பகுப்பாய்வு செய்து விலையை பரிந்துரைக்கும்.</span>
+        </div>
+      </div>
+      <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleUpload(event)">
+      <div class="upload-preview" id="upload-preview">
+        <div class="preview-grid">
+          <div class="preview-img" id="preview-img">🌾</div>
+          <div class="preview-info">
+            <h4>AI Analysis Complete ✓</h4>
+            <div id="preview-tags"></div>
+            <div style="margin-top:10px;font-size:13px;color:var(--dark)">
+              <strong>Suggested Price:</strong> <span id="suggested-price" style="color:var(--green-dark);font-weight:700">₹45/kg</span><br>
+              <strong>Quality Grade:</strong> <span id="quality-grade" style="color:var(--green)">Grade A — Premium</span><br>
+              <strong>Nearest Buyers:</strong> <span style="color:var(--gray)">Chennai (32km), Kancheepuram (18km)</span>
+            </div>
+            <button class="contact-farmer-btn" onclick="listProduce()">📋 List for Sale Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-grid" id="market-grid"></div>
+  </div>
+</div>
+
+<!-- ===== AI ADVISOR PAGE ===== -->
+<div class="page" id="page-ai">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🤖</div>
+      <div>
+        <div class="section-title">AI Farm Advisor Chat</div>
+        <div class="section-title-tamil">AI பண்ணை ஆலோசகர் உரையாடல்</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+      <div style="background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);padding:14px">
+        <div style="font-size:12px;color:var(--gray);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.4px">Quick Queries / விரைவு கேள்விகள்</div>
+        <div style="display:flex;flex-direction:column;gap:6px" id="quick-queries"></div>
+      </div>
+      <div style="background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);padding:14px">
+        <div style="font-size:12px;color:var(--gray);font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.4px">Voice Status / குரல் நிலை</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+          <div class="voice-indicator" id="voice-btn2" onclick="toggleVoice()" style="width:52px;height:52px">
+            <span class="voice-icon" style="font-size:24px">🎙️</span>
+          </div>
+          <div>
+            <div style="font-weight:600;font-size:14px" id="voice-status-text">Click to speak</div>
+            <div style="font-size:12px;color:var(--gray)" class="tamil">கிளிக் செய்து பேசுங்கள்</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--gray);line-height:1.6">Supports Tamil & English voice commands. Ask about weather, soil, pests, and market prices.
+          <div class="tamil" style="margin-top:4px">தமிழ் மற்றும் ஆங்கில குரல் கட்டளைகளை ஆதரிக்கிறது.</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-panel">
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chat-input" placeholder="Ask anything about your farm... / பண்ணை பற்றி எதையும் கேளுங்கள்..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" onclick="sendChat()">Send →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISEASE DETECTION -->
+  <div class="section" style="margin-top:24px">
+    <div class="section-header">
+      <div class="section-icon">🔬</div>
+      <div>
+        <div class="section-title">Crop Disease Detection</div>
+        <div class="section-title-tamil">பயிர் நோய் கண்டறிதல்</div>
+      </div>
+    </div>
+    <div class="upload-zone" onclick="document.getElementById('disease-input').click()">
+      <span class="upload-icon">🔬</span>
+      <div class="upload-title">Upload leaf/crop photo for disease detection</div>
+      <div class="upload-sub">AI will identify diseases, pests, and deficiencies with 94% accuracy<br><span class="tamil">AI நோய்கள், பூச்சிகள் மற்றும் குறைபாடுகளை 94% துல்லியத்துடன் கண்டறியும்</span></div>
+    </div>
+    <input type="file" id="disease-input" accept="image/*" style="display:none" onchange="detectDisease(event)">
+    <div id="disease-result" style="display:none;margin-top:16px"></div>
+  </div>
+</div>
+
+<!-- ===== IOT PAGE ===== -->
+<div class="page" id="page-iot">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📡</div>
+      <div>
+        <div class="section-title">IoT Sensor Dashboard</div>
+        <div class="section-title-tamil">IoT சென்சார் டாஷ்போர்டு</div>
+      </div>
+    </div>
+    <div class="iot-grid" id="iot-grid"></div>
+  </div>
+  <div class="section" style="margin-top:24px">
+    <div class="section-header">
+      <div class="section-icon">🛰️</div>
+      <div>
+        <div class="section-title">Satellite Imagery Insights</div>
+        <div class="section-title-tamil">செயற்கைக்கோள் படம் நுண்ணறிவு</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px">
+      <div style="background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);padding:16px">
+        <div style="font-size:24px;margin-bottom:8px">🗺️</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px">NDVI Index</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;color:var(--green-dark)">0.74</div>
+        <div style="font-size:12px;color:var(--gray)">Healthy vegetation — above regional average</div>
+      </div>
+      <div style="background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);padding:16px">
+        <div style="font-size:24px;margin-bottom:8px">🌡️</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px">Crop Stress Index</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;color:#d4911e">Low</div>
+        <div style="font-size:12px;color:var(--gray)">Minimal heat/water stress detected</div>
+      </div>
+      <div style="background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);padding:16px">
+        <div style="font-size:24px;margin-bottom:8px">🌱</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px">Growth Stage</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;color:var(--green-dark)">Stage 4</div>
+        <div style="font-size:12px;color:var(--gray)">Heading stage — 28 days to harvest</div>
+      </div>
+      <div style="background:white;border-radius:var(--r);border:1.5px solid var(--lightgray);padding:16px">
+        <div style="font-size:24px;margin-bottom:8px">📊</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px">Field Coverage</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:700;color:var(--green-dark)">94%</div>
+        <div style="font-size:12px;color:var(--gray)">Crop canopy coverage — excellent</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+const CROPS = [
+  {id:'rice',emoji:'🌾',name:'Rice',tamil:'அரிசி',badge:'Popular',price:'₹28/kg',yield:'4.2 t/ha',profit:'₹24k/acre',soil:'pH 5.5–7.0',water:'High',season:'Jun–Nov',ai:'Ideal for current soil pH of 6.2. Kambam variety recommended for 15% higher yield. Apply 80kg N/ha at tillering stage.',aiTamil:'தற்போதைய மண் pH 6.2க்கு ஏற்றது. கம்பம் ரகம் 15% அதிக மகசூல் தரும்.'},
+  {id:'wheat',emoji:'🌿',name:'Wheat',tamil:'கோதுமை',badge:'',price:'₹22/kg',yield:'3.8 t/ha',profit:'₹18k/acre',soil:'pH 6.0–7.5',water:'Medium',season:'Oct–Mar',ai:'Wheat suits your North field conditions. HD-2781 variety recommended. Ensure drainage before sowing.',aiTamil:'உங்கள் வடக்கு வயலில் கோதுமை ஏற்றது. HD-2781 ரகம் பரிந்துரைக்கப்படுகிறது.'},
+  {id:'groundnut',emoji:'🥜',name:'Groundnut',tamil:'கடலை',badge:'High Profit',price:'₹85/kg',yield:'2.1 t/ha',profit:'₹32k/acre',soil:'pH 5.8–7.0',water:'Low',season:'Jun–Sep',ai:'Excellent profit margin. Sandy loam soil ideal. TMV-7 variety for pest resistance. Use gypsum at 200kg/ha.',aiTamil:'சிறந்த லாப வரம்பு. மணல் கலந்த மண் ஏற்றது. TMV-7 ரகம் பூச்சி எதிர்ப்புக்கு ஏற்றது.'},
+  {id:'sugarcane',emoji:'🎋',name:'Sugarcane',tamil:'கரும்பு',badge:'',price:'₹3.1/kg',yield:'80 t/ha',profit:'₹28k/acre',soil:'pH 6.0–8.0',water:'Very High',season:'Year-round',ai:'Long duration crop. CO-86032 variety for best sugar recovery. Drip irrigation saves 40% water.',aiTamil:'நீண்ட காலப் பயிர். CO-86032 ரகம் சிறந்த சர்க்கரை மீட்பு தரும். தொட்டி நீர்ப்பாசனம் 40% நீர் சேமிக்கும்.'},
+  {id:'cotton',emoji:'☁️',name:'Cotton',tamil:'பருத்தி',badge:'',price:'₹65/kg',yield:'2.8 t/ha',profit:'₹22k/acre',soil:'pH 6.0–8.0',water:'Medium',season:'Jun–Oct',ai:'Cotton prices stable. Bt cotton for bollworm resistance. Monitor for pink bollworm from 90 DAS.',aiTamil:'பருத்தி விலை நிலையாக உள்ளது. Bt பருத்தி பூச்சி எதிர்ப்புக்கு ஏற்றது.'},
+  {id:'banana',emoji:'🍌',name:'Banana',tamil:'வாழை',badge:'Year Round',price:'₹18/kg',yield:'35 t/ha',profit:'₹40k/acre',soil:'pH 6.0–7.5',water:'High',season:'Year-round',ai:'Grand Nain variety ideal for export market. High value, year-round income. Tissue culture plants recommended.',aiTamil:'Grand Nain ரகம் ஏற்றுமதி சந்தைக்கு ஏற்றது. ஆண்டு முழுவதும் வருமானம்.'},
+  {id:'tomato',emoji:'🍅',name:'Tomato',tamil:'தக்காளி',badge:'',price:'₹35/kg',yield:'25 t/ha',profit:'₹35k/acre',soil:'pH 5.5–7.0',water:'Medium',season:'Oct–Feb',ai:'High demand in urban markets. Hybrid varieties for disease resistance. Net house for off-season premium price.',aiTamil:'நகர சந்தையில் அதிக தேவை. ஹைப்ரிட் ரகங்கள் நோய் எதிர்ப்புக்கு ஏற்றது.'},
+  {id:'onion',emoji:'🧅',name:'Onion',tamil:'வெங்காயம்',badge:'',price:'₹25/kg',yield:'18 t/ha',profit:'₹30k/acre',soil:'pH 5.8–6.5',water:'Medium',season:'Nov–Mar',ai:'Storage important for best price. Bellary Red variety for good shelf life. Harvest at 50% top fall.',aiTamil:'சேமிப்பு சிறந்த விலைக்கு முக்கியம். Bellary Red ரகம் சிறந்த ஆயுளைத் தரும்.'},
+];
+
+const MARKET_ITEMS = [
+  {emoji:'🌾',name:'Premium Ponni Rice',desc:'Freshly harvested Ponni rice, machine cleaned, moisture 13%. Direct from farm, no middleman.',price:'₹42',unit:'/kg',farmer:'Murugan K.',loc:'கரூர் மாவட்டம்',verified:true,qty:'500 kg available'},
+  {emoji:'🥜',name:'Organic Groundnut',desc:'Pesticide-free, sun-dried groundnut. Hand sorted, Grade A quality. Rich in protein and oil.',price:'₹95',unit:'/kg',farmer:'Selvi R.',loc:'விழுப்புரம்',verified:true,qty:'200 kg available'},
+  {emoji:'🍌',name:'Nendran Banana',desc:'Fully ripened Nendran bananas, natural process. Fresh from Trichy farm, ideal for chips and cooking.',price:'₹22',unit:'/kg',farmer:'Rajan P.',loc:'திருச்சி',verified:false,qty:'800 kg available'},
+  {emoji:'🍅',name:'Country Tomatoes',desc:'Chemical-free tomatoes grown in red sandy loam soil. Crispy, tasty, harvested 2 days ago.',price:'₹38',unit:'/kg',farmer:'Kavitha S.',loc:'தேனி மாவட்டம்',verified:true,qty:'150 kg available'},
+  {emoji:'🧅',name:'Red Onion',desc:'Store-quality red onions. Perfect size, low moisture, 3-month storage guaranteed.',price:'₹28',unit:'/kg',farmer:'Palani M.',loc:'நாமக்கல்',verified:true,qty:'1200 kg available'},
+  {emoji:'🌿',name:'Organic Greens Bundle',desc:'Fresh mix of spinach, fenugreek, and curry leaves. Harvested daily, zero chemicals, packed fresh.',price:'₹15',unit:'/bundle',farmer:'Lakshmi V.',loc:'கோவை',verified:false,qty:'Daily fresh'},
+];
+
+const IOT_SENSORS = [
+  {emoji:'💧',label:'Soil Moisture',labelTa:'மண் ஈரப்பதம்',val:'38',unit:'%',fill:38,accent:'#1565c0'},
+  {emoji:'🧪',label:'Soil pH',labelTa:'மண் pH',val:'6.2',unit:'pH',fill:62,accent:'#2d7a2a'},
+  {emoji:'🌿',label:'Nitrogen (N)',labelTa:'நைட்ரஜன்',val:'42',unit:'mg/kg',fill:42,accent:'#1a7a3c'},
+  {emoji:'⚡',label:'Phosphorus (P)',labelTa:'பாஸ்பரஸ்',val:'28',unit:'mg/kg',fill:56,accent:'#d4911e'},
+  {emoji:'🔋',label:'Potassium (K)',labelTa:'பொட்டாசியம்',val:'185',unit:'mg/kg',fill:74,accent:'#6b4423'},
+  {emoji:'🌡️',label:'Soil Temp',labelTa:'மண் வெப்பம்',val:'31',unit:'°C',fill:62,accent:'#e53935'},
+  {emoji:'☀️',label:'Solar Radiation',labelTa:'சூரிய கதிர்வீச்சு',val:'820',unit:'W/m²',fill:82,accent:'#f9a825'},
+  {emoji:'💨',label:'Humidity',labelTa:'ஈரப்பதம்',val:'72',unit:'%',fill:72,accent:'#0288d1'},
+];
+
+const QUICK_QUERIES = [
+  {en:'What crop suits my soil pH 6.2?',ta:'என் மண் pH 6.2க்கு என்ன பயிர் ஏற்றது?'},
+  {en:'When should I irrigate?',ta:'நான் எப்போது நீர்ப்பாசனம் செய்ய வேண்டும்?'},
+  {en:'Groundnut fertilizer schedule',ta:'கடலை உர அட்டவணை'},
+  {en:'Rice market price in Chennai',ta:'சென்னையில் அரிசி சந்தை விலை'},
+  {en:'How to prevent blast disease?',ta:'வெட்டுக்கோல் நோயை எவ்வாறு தடுப்பது?'},
+];
+
+const BOT_REPLIES = {
+  'What crop suits my soil pH 6.2?':'For pH 6.2, Rice (அரிசி) is excellent — current conditions are perfect. Groundnut and Banana also perform well. Avoid wheat if pH drops below 6.0. | pH 6.2க்கு அரிசி சிறந்தது. கடலை மற்றும் வாழையும் நன்றாக வளரும்.',
+  'When should I irrigate?':'Based on IoT data, soil moisture is 38% — borderline. Irrigate tomorrow 6-8 AM (2-3 hours). Rain expected Wednesday so skip Thursday. | மண் ஈரப்பதம் 38% உள்ளது. நாளை காலை 6-8 மணிக்கு நீர்ப்பாசனம் செய்யுங்கள்.',
+  'Groundnut fertilizer schedule':'Apply 20:40:0 NPK as basal dose. Top-dress 20kg N at 30 DAS. Gypsum 200 kg/ha at peg initiation stage for pod filling. | கடலைக்கு 20:40:0 NPK அடியுரமாக கொடுங்கள்.',
+  'Rice market price in Chennai':'Koyambedu Market: Ponni Rice ₹28-32/kg, Samba ₹35-40/kg, Raw Rice ₹24-26/kg. Prices up 12% this week — good time to sell! | கோயம்பேட்டு சந்தையில் பொன்னி அரிசி ₹28-32/kg.',
+  'How to prevent blast disease?':'Apply Tricyclazole 0.6g/L or Propiconazole at booting stage. Remove infected plants. Avoid excess nitrogen. | ட்ரைசைக்லாஸோல் 0.6g/L தெளிக்கவும். அதிகமான நைட்ரஜன் தவிர்க்கவும்.',
+};
+
+let currentLang = 'en';
+let isListening = false;
+let recognition;
+let selectedCrop = null;
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  const tabs = {dashboard:0,crops:1,market:2,ai:3,iot:4};
+  document.querySelectorAll('.nav-tab')[tabs[page]].classList.add('active');
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  if(lang==='ta'){
+    document.getElementById('hero-title').textContent='விவசாய நுண்ணறிவு தளம்';
+    document.getElementById('hero-sub').textContent='தமிழக சிறு விவசாயிகளுக்கான AI முடிவு உதவி அமைப்பு — மிகவும் எளிமையான தமிழ் இடைமுகம்';
+    document.getElementById('hero-tamil').textContent='Empowering smallholder farmers with AI-driven precision agriculture';
+  } else {
+    document.getElementById('hero-title').textContent='Agri-Intelligence Platform';
+    document.getElementById('hero-sub').textContent='Bridging advanced agricultural science and everyday farming decisions — for every smallholder farmer';
+    document.getElementById('hero-tamil').textContent='சிறு விவசாயிகளுக்கான AI முடிவு உதவி அமைப்பு';
+  }
+}
+
+function buildCropGrid(){
+  const g=document.getElementById('crop-grid');
+  g.innerHTML=CROPS.map(c=>`
+    <div class="crop-card" id="crop-${c.id}" onclick="selectCrop('${c.id}')">
+      ${c.badge?`<div class="crop-badge">${c.badge}</div>`:''}
+      <span class="crop-emoji">${c.emoji}</span>
+      <div class="crop-name">${c.name}</div>
+      <div class="crop-name-tamil">${c.tamil}</div>
+      <div class="crop-price">${c.price}</div>
+    </div>`).join('');
+}
+
+function selectCrop(id){
+  document.querySelectorAll('.crop-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('crop-'+id).classList.add('selected');
+  const c=CROPS.find(x=>x.id===id);
+  selectedCrop=c;
+  const d=document.getElementById('crop-detail');
+  d.style.display='block';
+  document.getElementById('detail-icon').textContent=c.emoji;
+  document.getElementById('detail-name').textContent=c.name+' — '+c.tamil;
+  document.getElementById('detail-tamil').textContent='AI பகுப்பாய்வு மற்றும் பரிந்துரை';
+  document.getElementById('detail-metrics').innerHTML=`
+    <div class="metric-card" style="--accent:#1a7a3c"><div class="metric-label">Expected Yield</div><div class="metric-value">${c.yield}</div></div>
+    <div class="metric-card" style="--accent:#d4911e"><div class="metric-label">Profit / Acre</div><div class="metric-value">${c.profit}</div></div>
+    <div class="metric-card" style="--accent:#1565c0"><div class="metric-label">Market Price</div><div class="metric-value">${c.price}</div></div>
+    <div class="metric-card" style="--accent:#6b4423"><div class="metric-label">Water Need</div><div class="metric-value" style="font-size:20px">${c.water}</div></div>
+  `;
+  document.getElementById('detail-ai').innerHTML=`
+    <div class="ai-header"><div class="ai-dot"></div><div class="ai-title">AI Analysis for ${c.name}</div></div>
+    <div class="ai-rec"><div class="ai-rec-icon">${c.emoji}</div><div class="ai-rec-text"><strong>${c.name} Growing Guide</strong>${c.ai}<div class="ai-rec-tamil">${c.aiTamil}</div></div></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="tag green">Season: ${c.season}</span>
+      <span class="tag green">Soil: ${c.soil}</span>
+      <span class="tag gold">Water: ${c.water}</span>
+    </div>
+  `;
+  d.scrollIntoView({behavior:'smooth'});
+}
+
+function buildMarket(){
+  const g=document.getElementById('market-grid');
+  g.innerHTML=MARKET_ITEMS.map(m=>`
+    <div class="market-card">
+      <div class="market-img">${m.emoji}</div>
+      <div class="market-body">
+        <div class="market-farmer">
+          <div class="farmer-avatar">${m.farmer[0]}</div>
+          <div>
+            ${m.verified?'<div class="verified">✓ Verified Farmer</div>':''}
+            <div class="farmer-name">${m.farmer}</div>
+            <div class="farmer-loc">${m.loc}</div>
+          </div>
+        </div>
+        <div class="market-title">${m.name}</div>
+        <div class="market-desc">${m.desc}<br><span style="font-size:11px;color:var(--green-dark);font-weight:600">📦 ${m.qty}</span></div>
+        <div class="market-footer">
+          <div><div class="market-price">${m.price}<span class="market-unit">${m.unit}</span></div></div>
+          <button class="buy-btn" onclick="buyNow('${m.name}','${m.farmer}')">🛒 Buy Direct</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function buyNow(name,farmer){
+  alert(`✅ Order Request Sent!\n\nProduct: ${name}\nFarmer: ${farmer}\n\nThe farmer will contact you within 2 hours. Direct farm-to-home delivery available.\n\nவிவசாயி 2 மணி நேரத்தில் தொடர்பு கொள்வார்.`);
+}
+
+function listProduce(){
+  alert('✅ Your produce has been listed!\n\nBuyers in your area will be notified.\nExpected enquiries within 3 hours.\n\nஉங்கள் பொருட்கள் பட்டியலிடப்பட்டன!\nவாங்குவோர் 3 மணி நேரத்தில் தொடர்பு கொள்வார்.');
+}
+
+function buildIoT(){
+  const g=document.getElementById('iot-grid');
+  g.innerHTML=IOT_SENSORS.map(s=>`
+    <div class="iot-sensor">
+      <div class="iot-status"></div>
+      <span class="iot-emoji">${s.emoji}</span>
+      <div class="iot-label">${s.label}</div>
+      <div style="font-size:10px;color:var(--gray);font-family:'Noto Sans Tamil',sans-serif">${s.labelTa}</div>
+      <div class="iot-val">${s.val}<span class="iot-unit"> ${s.unit}</span></div>
+      <div class="iot-bar"><div class="iot-fill" style="width:${s.fill}%;background:${s.accent}"></div></div>
+    </div>`).join('');
+}
+
+function buildProfitChart(){
+  const months=['Jun','Jul','Aug','Sep','Oct','Nov'];
+  const vals=[12,18,22,28,32,38];
+  const max=40;
+  document.getElementById('profit-chart').innerHTML=months.map((m,i)=>`
+    <div class="p-bar-wrap">
+      <div class="p-bar-val">₹${vals[i]}k</div>
+      <div class="p-bar" style="height:${(vals[i]/max)*100}px"></div>
+      <div class="p-bar-label">${m}</div>
+    </div>`).join('');
+}
+
+function buildQuickQueries(){
+  document.getElementById('quick-queries').innerHTML=QUICK_QUERIES.map(q=>`
+    <button onclick="quickAsk('${q.en}')" style="background:var(--cream);border:1.5px solid var(--lightgray);border-radius:8px;padding:8px 12px;font-size:12px;cursor:pointer;text-align:left;font-family:'IBM Plex Sans',sans-serif;color:var(--dark);transition:all 0.2s" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--lightgray)'">
+      <div>${q.en}</div>
+      <div style="font-family:'Noto Sans Tamil',sans-serif;font-size:11px;color:var(--gray);margin-top:2px">${q.ta}</div>
+    </button>`).join('');
+}
+
+function addChat(msg,type){
+  const c=document.getElementById('chat-messages');
+  const d=document.createElement('div');
+  d.className='chat-msg '+type;
+  d.innerHTML=msg;
+  c.appendChild(d);
+  c.scrollTop=c.scrollHeight;
+}
+
+function quickAsk(q){
+  addChat(q,'user');
+  setTimeout(()=>{
+    const reply=BOT_REPLIES[q]||'Analyzing your farm data... Based on IoT sensors and satellite data, I recommend consulting the crop guide for detailed advice. | உங்கள் பண்ணை தரவை பகுப்பாய்வு செய்கிறேன்...';
+    addChat('🤖 <strong>Agri-AI:</strong> '+reply,'bot');
+  },800);
+}
+
+function sendChat(){
+  const inp=document.getElementById('chat-input');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  addChat(msg,'user');
+  inp.value='';
+  setTimeout(()=>{
+    const reply=BOT_REPLIES[msg]||'Based on your farm data: Soil pH 6.2, moisture 38%, NDVI 0.74 — your farm is in good condition. For specific advice, please select a crop from the Crops section. | உங்கள் பண்ணை நல்ல நிலையில் உள்ளது. குறிப்பிட்ட ஆலோசனைக்கு பயிர் பிரிவில் இருந்து பயிரைத் தேர்ந்தெடுங்கள்.';
+    addChat('🤖 <strong>Agri-AI:</strong> '+reply,'bot');
+  },1000);
+}
+
+function askAI(){
+  const q=document.getElementById('voice-input').value.trim();
+  if(!q)return;
+  showPage('ai');
+  setTimeout(()=>{addChat(q,'user');setTimeout(()=>{addChat('🤖 <strong>Agri-AI:</strong> Analyzing your query about "'+q+'"... Based on current IoT sensor data and satellite imagery for your region, here is my recommendation: Soil conditions are optimal (pH 6.2, moisture 38%). Consider irrigation if asking about crops. Check the market section for best prices. | உங்கள் கேள்வியை பகுப்பாய்வு செய்கிறேன்...','bot');},800);},300);
+}
+
+function toggleVoice(){
+  if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){
+    document.getElementById('voice-input').placeholder='Voice not supported in this browser. Please type your query. / இந்த உலாவியில் குரல் ஆதரிக்கப்படவில்லை.';
+    return;
+  }
+  if(isListening){
+    recognition&&recognition.stop();
+    isListening=false;
+    document.getElementById('voice-btn').classList.remove('listening');
+    document.getElementById('voice-icon').textContent='🎙️';
+    if(document.getElementById('voice-btn2')){document.getElementById('voice-btn2').classList.remove('listening');}
+    const vs=document.getElementById('voice-status-text');
+    if(vs)vs.textContent='Click to speak';
+    return;
+  }
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  recognition=new SR();
+  recognition.lang=currentLang==='ta'?'ta-IN':'en-IN';
+  recognition.interimResults=false;
+  recognition.onstart=()=>{
+    isListening=true;
+    document.getElementById('voice-btn').classList.add('listening');
+    document.getElementById('voice-icon').textContent='🔴';
+    const vs=document.getElementById('voice-status-text');
+    if(vs)vs.textContent='Listening... / கேட்கிறேன்...';
+  };
+  recognition.onresult=(e)=>{
+    const t=e.results[0][0].transcript;
+    document.getElementById('voice-input').value=t;
+    const vs=document.getElementById('voice-status-text');
+    if(vs)vs.textContent='Heard: '+t;
+  };
+  recognition.onend=()=>{
+    isListening=false;
+    document.getElementById('voice-btn').classList.remove('listening');
+    document.getElementById('voice-icon').textContent='🎙️';
+  };
+  recognition.start();
+}
+
+function startVoice(){showPage('ai');toggleVoice();}
+
+function handleUpload(e){
+  const f=e.target.files[0];
+  if(!f)return;
+  const reader=new FileReader();
+  reader.onload=(ev)=>{
+    const prev=document.getElementById('preview-img');
+    prev.style.fontSize='0';
+    prev.style.backgroundImage=`url(${ev.target.result})`;
+    prev.style.backgroundSize='cover';
+    prev.style.backgroundPosition='center';
+    document.getElementById('upload-zone').style.display='none';
+    document.getElementById('upload-preview').style.display='block';
+    const crops=['Rice','Groundnut','Wheat','Tomato','Onion'];
+    const grade=['Grade A — Premium','Grade B — Standard','Grade A+ — Export Quality'];
+    const prices=['₹42/kg','₹88/kg','₹24/kg','₹36/kg','₹27/kg'];
+    const ri=Math.floor(Math.random()*crops.length);
+    document.getElementById('suggested-price').textContent=prices[ri];
+    document.getElementById('quality-grade').textContent=grade[Math.floor(Math.random()*grade.length)];
+    document.getElementById('preview-tags').innerHTML=[
+      `<span class="analysis-pill">✓ ${crops[ri]} Detected</span>`,
+      '<span class="analysis-pill">✓ Fresh Quality</span>',
+      '<span class="analysis-pill">✓ Market Ready</span>',
+      '<span class="analysis-pill">✓ No Disease Found</span>'
+    ].join('');
+  };
+  reader.readAsDataURL(f);
+}
+
+function dragOver(e){e.preventDefault();document.getElementById('upload-zone').classList.add('dragging');}
+function dropFile(e){e.preventDefault();document.getElementById('upload-zone').classList.remove('dragging');const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);document.getElementById('file-input').files=dt.files;handleUpload({target:{files:dt.files}});}}
+
+function detectDisease(e){
+  const f=e.target.files[0];if(!f)return;
+  document.getElementById('disease-result').style.display='block';
+  document.getElementById('disease-result').innerHTML=`
+    <div class="ai-panel">
+      <div class="ai-header"><div class="ai-dot"></div><div class="ai-title">Disease Detection Complete</div></div>
+      <div class="ai-rec">
+        <div class="ai-rec-icon">🔬</div>
+        <div class="ai-rec-text">
+          <strong>Analysis Result — Early Leaf Blight Detected (32% confidence)</strong>
+          Affected area: 15% of leaf sample. Apply Mancozeb 2.5g/L or Copper Oxychloride 3g/L spray. Repeat after 7 days.
+          <div class="ai-rec-tamil">ஆரம்பகால இலை கறை நோய் கண்டறியப்பட்டது. Mancozeb 2.5g/L தெளிக்கவும். 7 நாட்களுக்கு பிறகு மீண்டும் தெளிக்கவும்.</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <span class="tag gold">Risk: Low-Medium</span>
+        <span class="tag green">Treatment: Fungicide spray</span>
+        <span class="tag green">Urgency: Within 5 days</span>
+      </div>
+    </div>`;
+}
+
+// INIT
+buildCropGrid();
+buildMarket();
+buildIoT();
+buildProfitChart();
+buildQuickQueries();
+addChat('🌱 <strong>Namaste! / வணக்கம்!</strong> I am your Agri-AI advisor. I can help you with crop selection, soil analysis, pest detection, market prices, and more — in Tamil or English. How can I help you today?<br><br><span class="tamil">நான் உங்கள் AI விவசாய ஆலோசகர். பயிர் தேர்வு, மண் பகுப்பாய்வு, சந்தை விலைகள் — எதைப் பற்றியும் கேளுங்கள்.</span>','bot');
+</script>
+</body>
+</html>
